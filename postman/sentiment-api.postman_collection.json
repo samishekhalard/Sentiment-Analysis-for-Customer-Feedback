@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Customer Sentiment Analysis API",
+    "description": "Enterprise-grade NLP API for customer feedback sentiment analysis.\n\nBase URL: http://localhost:8000\nRate Limits: 100 req/min (analyze), 10 req/min (batch)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health",
+        "description": "Verify the API is running and model is loaded."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Status OK', () => pm.expect(pm.response.json().status).to.eql('ok'));",
+              "pm.test('Model loaded', () => pm.expect(pm.response.json().model_loaded).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analyze Single Review (Positive)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/analyze",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Amazing product! Battery life is incredible and the screen is beautiful.\",\n  \"category\": \"Electronics\"\n}"
+        },
+        "description": "Analyze a single positive customer review."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has sentiment', () => pm.expect(pm.response.json().sentiment).to.be.oneOf(['positive','negative','neutral']));",
+              "pm.test('Has confidence', () => pm.expect(pm.response.json().confidence).to.be.within(0, 1));",
+              "pm.test('Has scores', () => pm.expect(pm.response.json().scores).to.have.all.keys('positive','negative','neutral'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analyze Single Review (Negative)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/analyze",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Terrible quality, broke after one day. Complete waste of money. Never buying again.\",\n  \"category\": \"Electronics\"\n}"
+        },
+        "description": "Analyze a single negative customer review."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has processing time', () => pm.expect(pm.response.json().processing_time_ms).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analyze Batch Reviews",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/analyze/batch",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reviews\": [\n    {\"id\": \"1\", \"text\": \"Love this product! Works perfectly.\"},\n    {\"id\": \"2\", \"text\": \"Terrible experience, complete waste.\"},\n    {\"id\": \"3\", \"text\": \"It's okay, nothing special.\"}\n  ]\n}"
+        },
+        "description": "Analyze multiple reviews in one request (max 1000)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has 3 results', () => pm.expect(pm.response.json().results).to.have.lengthOf(3));",
+              "pm.test('Has summary', () => pm.expect(pm.response.json().summary.total).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Business Insights",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/insights",
+        "description": "Retrieve aggregated sentiment insights across categories."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has keywords', () => pm.expect(pm.response.json().top_negative_keywords).to.be.an('array'));",
+              "pm.test('Has categories', () => pm.expect(pm.response.json().sentiment_by_category).to.have.property('Electronics'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monitor Drift",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/monitor/drift",
+        "description": "Check for data drift vs training distribution using chi-squared and JS divergence."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has drift flag', () => pm.expect(pm.response.json()).to.have.property('drift_detected'));",
+              "pm.test('Has p-value', () => pm.expect(pm.response.json().p_value).to.be.within(0, 1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Model Info",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/model/info",
+        "description": "Retrieve information about the currently loaded model."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has model type', () => pm.expect(pm.response.json().model_type).to.be.a('string'));",
+              "pm.test('Has version', () => pm.expect(pm.response.json().version).to.eql('2.0.0'));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}

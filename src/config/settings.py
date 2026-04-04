@@ -28,7 +28,7 @@ LABEL_ENCODER_PATH = MODELS_DIR / "label_encoder.pkl"
 MIN_CONFIDENCE = float(os.getenv("MIN_CONFIDENCE_THRESHOLD", "0.60"))
 
 # NLP
-TFIDF_MAX_FEATURES = 10000
+TFIDF_MAX_FEATURES = 5000
 TFIDF_NGRAM_RANGE = (1, 2)
 SPACY_MODEL = "en_core_web_sm"
 SENTIMENT_LABELS = ["negative", "neutral", "positive"]

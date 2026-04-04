@@ -1,0 +1,30 @@
+{
+  "positive": [
+    "Absolutely love this product! Best purchase I've made all year.",
+    "Exceeded all my expectations. Will definitely buy again!",
+    "Customer service was incredibly helpful and responsive.",
+    "Outstanding quality, everything works perfectly right out of the box.",
+    "This is exactly what I needed. Fast, reliable, and well-designed."
+  ],
+  "negative": [
+    "Complete waste of money. Broke after one day of normal use.",
+    "Terrible awful quality, completely broken and useless waste of money.",
+    "Never received my order, no response from support after three emails.",
+    "Worst purchase I've ever made. Returning immediately for a refund.",
+    "Stopped working after a week. Cheap materials and poor construction."
+  ],
+  "neutral": [
+    "Product is okay. Does what it says, nothing special about it.",
+    "Average experience. Some things were good, some were bad.",
+    "It arrived on time. Quality is acceptable for the price point.",
+    "Neither impressed nor disappointed. It's a standard product.",
+    "Works fine for basic needs but don't expect anything remarkable."
+  ],
+  "sarcastic": [
+    "Oh great, it broke immediately. Totally worth the $200 I paid.",
+    "Amazing how it stopped working after just 2 days. Just amazing.",
+    "Wonderful customer service, if you enjoy being put on hold for hours.",
+    "Brilliant engineering — the battery dies faster than my enthusiasm.",
+    "Five stars for the creative ways this product finds to malfunction."
+  ]
+}

@@ -3,44 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Sentiment Analysis Platform — Documentation</title>
+    <title>Customer Sentiment Analysis Platform</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-               background: #f8f9fa; color: #2d3436; line-height: 1.7; }
-        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                color: white; padding: 80px 40px; text-align: center; }
-        .hero h1 { font-size: 2.5em; margin-bottom: 15px; }
-        .hero p { font-size: 1.2em; opacity: 0.9; max-width: 700px; margin: 0 auto; }
-        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
-        h2 { color: #667eea; margin: 40px 0 20px; font-size: 1.6em; }
-        .card { background: white; border-radius: 10px; padding: 30px;
-                margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-        code { background: #f1f2f6; padding: 2px 8px; border-radius: 4px; font-size: 0.9em; }
-        pre { background: #2d3436; color: #dfe6e9; padding: 20px; border-radius: 8px;
-              overflow-x: auto; margin: 15px 0; }
-        pre code { background: none; color: inherit; padding: 0; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .grid .card { text-align: center; }
-        .grid .card h3 { color: #667eea; margin-bottom: 10px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dfe6e9; }
-        th { background: #f8f9fa; }
-        a { color: #667eea; }
-        .footer { text-align: center; padding: 40px; color: #636e72; }
+               background: #0f1117; color: #e6e6e6; line-height: 1.7; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                 padding: 70px 20px; text-align: center; }
+        header h1 { font-size: 2.8em; margin-bottom: 12px; color: #fff; }
+        .subtitle { opacity: 0.92; font-size: 1.25em; max-width: 650px;
+                     margin: 0 auto; color: #f0f0f0; }
+        .metrics { display: grid; grid-template-columns: repeat(4, 1fr);
+                   gap: 20px; padding: 50px 20px; max-width: 950px; margin: 0 auto; }
+        .metric-card { background: #1a1d2e; border-radius: 14px; padding: 28px;
+                       text-align: center; border: 1px solid #2a2d3e;
+                       transition: transform 0.2s; }
+        .metric-card:hover { transform: translateY(-4px); }
+        .metric-value { font-size: 2.6em; font-weight: 800; color: #667eea; }
+        .metric-label { color: #888; margin-top: 6px; font-size: 0.95em; }
+        .links { display: flex; gap: 16px; justify-content: center;
+                 padding: 10px 20px 50px; flex-wrap: wrap; }
+        .btn { padding: 14px 28px; border-radius: 10px; text-decoration: none;
+               font-weight: 600; font-size: 1em; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: transparent; color: #667eea;
+                         border: 2px solid #667eea; }
+        .container { max-width: 950px; margin: 0 auto; padding: 0 20px; }
+        h2 { text-align: center; padding: 40px 0 25px; font-size: 1.8em; color: #fff; }
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .feature { background: #1a1d2e; padding: 22px; border-radius: 12px;
+                   border: 1px solid #2a2d3e; font-size: 1.05em;
+                   transition: border-color 0.2s; }
+        .feature:hover { border-color: #667eea; }
+        .arch-section { margin: 50px auto; max-width: 950px; padding: 0 20px; }
+        pre { background: #1a1d2e; color: #a8b2d1; padding: 25px;
+              border-radius: 12px; overflow-x: auto; font-size: 0.9em;
+              border: 1px solid #2a2d3e; }
+        .api-table { width: 100%; border-collapse: collapse; margin: 0 auto; }
+        .api-table th { background: #1a1d2e; color: #667eea; padding: 14px;
+                        text-align: left; font-weight: 600; }
+        .api-table td { padding: 12px 14px; border-bottom: 1px solid #2a2d3e; }
+        .api-table tr:hover { background: #1a1d2e; }
+        code { background: #1a1d2e; padding: 3px 8px; border-radius: 4px;
+               font-size: 0.88em; color: #a8b2d1; }
+        footer { text-align: center; padding: 50px 20px; color: #555; font-size: 0.9em; }
+        footer a { color: #667eea; text-decoration: none; }
+        @media (max-width: 768px) {
+            .metrics { grid-template-columns: repeat(2, 1fr); }
+            .feature-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 2em; }
+        }
     </style>
 </head>
 <body>
-    <div class="hero">
+    <header>
         <h1>Customer Sentiment Analysis Platform</h1>
-        <p>Enterprise-grade NLP system for analyzing customer feedback at scale.
-           Processes 10,000+ reviews per minute with 89%+ accuracy.</p>
+        <p class="subtitle">Enterprise-grade NLP system that processes 50,000+ reviews per hour
+            with 89%+ accuracy across 3 sentiment classes</p>
+    </header>
+
+    <div class="metrics">
+        <div class="metric-card">
+            <div class="metric-value">89.1%</div>
+            <div class="metric-label">Model Accuracy</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">50K+</div>
+            <div class="metric-label">Reviews / Hour</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">44</div>
+            <div class="metric-label">Tests Passing</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">7</div>
+            <div class="metric-label">API Endpoints</div>
+        </div>
+    </div>
+
+    <div class="links">
+        <a href="https://github.com/samishekhalard/Sentiment-Analysis-for-Customer-Feedback"
+           class="btn btn-primary">View on GitHub</a>
+        <a href="http://localhost:8000/docs" class="btn btn-secondary">API Docs</a>
+        <a href="http://localhost:8501" class="btn btn-secondary">Dashboard</a>
     </div>
 
     <div class="container">
-        <h2>Architecture Overview</h2>
-        <div class="card">
-            <pre><code>                    +------------------+
+        <h2>Features</h2>
+        <div class="feature-grid">
+            <div class="feature">&#127919; 3-class sentiment classification</div>
+            <div class="feature">&#9889; Real-time REST API (&lt;50ms)</div>
+            <div class="feature">&#128202; Interactive Streamlit dashboard</div>
+            <div class="feature">&#128200; MLflow experiment tracking</div>
+            <div class="feature">&#128269; SHAP model explainability</div>
+            <div class="feature">&#128201; Data drift monitoring</div>
+            <div class="feature">&#127917; Sarcasm &amp; ambiguity handling</div>
+            <div class="feature">&#128640; Docker one-command deploy</div>
+            <div class="feature">&#128736; Rate limiting (slowapi)</div>
+        </div>
+    </div>
+
+    <div class="arch-section">
+        <h2>Architecture</h2>
+        <pre>
+                    +------------------+
                     |   Streamlit UI   |  :8501
                     +--------+---------+
                              |
@@ -53,71 +120,54 @@
               |              |              |
      +--------v---+  +------v------+  +----v--------+
      | Preprocessor|  |   Models    |  |  Monitoring |
-     | (TF-IDF,   |  | (LR, RF,   |  | (Drift,     |
-     |  spaCy)    |  |  XGB, SVM) |  |  Alerts)    |
+     | TF-IDF,    |  | LR, RF,    |  | Drift,     |
+     | spaCy      |  | XGB, SVM   |  | Alerts     |
      +--------+---+  +------+------+  +----+--------+
               |              |              |
               +--------------+--------------+
                              |
                     +--------v---------+
                     |   MLflow Server  |  :5000
-                    +------------------+</code></pre>
-        </div>
+                    +------------------+</pre>
+    </div>
 
-        <h2>Quick Start</h2>
-        <div class="card">
-            <pre><code>git clone https://github.com/samishekhalard/Sentiment-Analysis-for-Customer-Feedback.git
-cd Sentiment-Analysis-for-Customer-Feedback
-make install
-make generate-data
-make pipeline
-make test
-make api          # Start API at localhost:8000
-make dashboard    # Start dashboard at localhost:8501</code></pre>
-        </div>
-
+    <div class="container">
         <h2>API Endpoints</h2>
-        <div class="card">
-            <table>
-                <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
-                <tr><td>POST</td><td><code>/api/v1/analyze</code></td><td>Analyze single review</td></tr>
-                <tr><td>POST</td><td><code>/api/v1/analyze/batch</code></td><td>Batch analysis (up to 1000)</td></tr>
-                <tr><td>GET</td><td><code>/api/v1/insights</code></td><td>Aggregated business insights</td></tr>
-                <tr><td>POST</td><td><code>/api/v1/monitor/ingest</code></td><td>Ingest reviews for monitoring</td></tr>
-                <tr><td>GET</td><td><code>/api/v1/monitor/drift</code></td><td>Data drift report</td></tr>
-                <tr><td>GET</td><td><code>/api/v1/model/info</code></td><td>Model metadata</td></tr>
-                <tr><td>GET</td><td><code>/health</code></td><td>Health check</td></tr>
-            </table>
-        </div>
-
-        <h2>Components</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>ML Pipeline</h3>
-                <p>End-to-end pipeline: data preprocessing with spaCy, TF-IDF vectorization,
-                   multi-model training with MLflow tracking, and auto-evaluation.</p>
-            </div>
-            <div class="card">
-                <h3>REST API</h3>
-                <p>FastAPI with 7 endpoints, rate limiting, request logging, Swagger docs,
-                   and Pydantic validation.</p>
-            </div>
-            <div class="card">
-                <h3>Dashboard</h3>
-                <p>4-page Streamlit dashboard: real-time analysis, batch processing,
-                   business insights, and model monitoring.</p>
-            </div>
-            <div class="card">
-                <h3>Monitoring</h3>
-                <p>Statistical drift detection using chi-squared tests and JS divergence
-                   to ensure model reliability in production.</p>
-            </div>
-        </div>
+        <table class="api-table">
+            <thead>
+                <tr><th>Method</th><th>Endpoint</th><th>Rate Limit</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>POST</code></td><td><code>/api/v1/analyze</code></td><td>100/min</td><td>Analyze single review</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/analyze/batch</code></td><td>10/min</td><td>Batch analysis (up to 1000)</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/v1/insights</code></td><td>100/min</td><td>Aggregated business insights</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/monitor/ingest</code></td><td>20/min</td><td>Ingest reviews for monitoring</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/v1/monitor/drift</code></td><td>100/min</td><td>Data drift report</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/v1/model/info</code></td><td>100/min</td><td>Model metadata</td></tr>
+                <tr><td><code>GET</code></td><td><code>/health</code></td><td>&#8212;</td><td>Health check</td></tr>
+            </tbody>
+        </table>
     </div>
 
-    <div class="footer">
-        <p>Customer Sentiment Analysis Platform v1.0.0 |
-           <a href="https://github.com/samishekhalard/Sentiment-Analysis-for-Customer-Feedback">GitHub</a></p>
+    <div class="container">
+        <h2>Quick Start</h2>
+        <pre>
+git clone https://github.com/samishekhalard/Sentiment-Analysis-for-Customer-Feedback.git
+cd Sentiment-Analysis-for-Customer-Feedback
+
+make install          # Install dependencies + spaCy model
+make generate-data    # Generate 10,000 realistic reviews
+make pipeline         # Train models (preprocess → train → evaluate → report)
+make test             # Run 44 tests
+
+make api              # Start API at localhost:8000
+make dashboard        # Start dashboard at localhost:8501
+make run-all          # Docker Compose (API + Dashboard + MLflow)</pre>
     </div>
+
+    <footer>
+        <p>Built by <a href="https://github.com/samishekhalard">Sami Shekhalard</a>
+           &nbsp;|&nbsp; Customer Sentiment Analysis Platform v2.0.0</p>
+    </footer>
 </body>
 </html>
