@@ -1,0 +1,6 @@
+*.ipynb linguist-detectable=false
+*.ipynb linguist-documentation=true
+*.json linguist-detectable=false
+*.html linguist-detectable=false
+*.md linguist-documentation=true
+docs/* linguist-documentation=true

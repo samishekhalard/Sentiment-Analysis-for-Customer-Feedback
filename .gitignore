@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files (too large for git)
+data/raw/*.csv
+!data/raw/README.md
+data/processed/*.csv
+data/processed/*.pkl
+
+# Models
+models/*.pkl
+models/*.joblib
+models/*.h5
+!models/.gitkeep
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Reports (auto-generated)
+reports/*.html
+reports/figures/*.png
+reports/figures/*.html
+!reports/figures/.gitkeep
+
+# Logs
+logs/*.log
+!logs/.gitkeep
+
+# Environment
+.env
+*.env.local
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+htmlcov/
+.coverage
+coverage.xml
